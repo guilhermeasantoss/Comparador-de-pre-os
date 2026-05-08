@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Comparador Internacional – Preços Apple no Brasil e EUA</title>
+  <link href="https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@400;500;600;700&family=Nunito+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    /* ─── RESET & VARIABLES ─────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue:       #1D3A8A;
+      --blue-mid:   #2450C8;
+      --blue-light: #3B7BF6;
+      --red:        #E5322D;
+      --red-light:  #FF4D4A;
+      --white:      #FFFFFF;
+      --gray-50:    #F7F8FC;
+      --gray-100:   #ECEEF5;
+      --gray-200:   #D8DCE8;
+      --gray-400:   #9AA0B8;
+      --gray-600:   #555E7A;
+      --gray-900:   #0F1529;
+      --shadow-sm:  0 1px 4px rgba(0,0,0,.06);
+      --shadow-md:  0 4px 16px rgba(0,0,0,.10);
+      --shadow-lg:  0 12px 36px rgba(0,0,0,.13);
+      --radius:     14px;
+      --font:       'Nunito Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font); color: var(--gray-900); background: var(--white); overflow-x: hidden; }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+
+    /* ─── NAVBAR ─────────────────────────────────────────── */
+    .navbar {
+      position: sticky; top: 0; z-index: 999;
+      background: var(--white);
+      border-bottom: 1px solid var(--gray-100);
+      box-shadow: var(--shadow-sm);
+    }
+    .nav-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 24px; height: 64px;
+    }
+    .nav-logo { display: flex; align-items: center; gap: 10px; }
+    .nav-logo-icon {
+      width: 40px; height: 40px;
+      background: linear-gradient(135deg, var(--blue), var(--blue-light));
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; color: white;
+    }
+    .nav-logo-text { display: flex; flex-direction: column; line-height: 1.1; }
+    .nav-logo-text span:first-child { font-size: 15px; font-weight: 800; color: var(--blue); }
+    .nav-logo-text span:last-child  { font-size: 13px; font-weight: 600; color: var(--red); }
+    .nav-links { display: flex; align-items: center; gap: 28px; }
+    .nav-links a { font-size: 14px; font-weight: 600; color: var(--gray-600); transition: color .2s; }
+    .nav-links a:hover { color: var(--blue); }
+    .nav-actions { display: flex; align-items: center; gap: 12px; }
+    .btn-entrar {
+      background: var(--blue); color: var(--white);
+      font-family: var(--font); font-size: 14px; font-weight: 700;
+      padding: 9px 22px; border-radius: 8px; border: none; cursor: pointer;
+      transition: background .2s, transform .15s;
+    }
+    .btn-entrar:hover { background: var(--blue-mid); transform: translateY(-1px); }
+    .hamburger { display: none; background: none; border: none; cursor: pointer; font-size: 22px; color: var(--gray-600); }
+
+    /* ─── HERO ───────────────────────────────────────────── */
+    .hero {
+      background: linear-gradient(120deg, #F0F4FF 0%, #E8EEFF 60%, #F4F0FF 100%);
+      padding: 60px 24px 0;
+      overflow: hidden;
+      position: relative;
+    }
+    .hero-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 40px;
+    }
+    .hero-content { flex: 1; padding-bottom: 60px; }
+    .hero-content h1 {
+      font-size: clamp(28px, 4vw, 46px);
+      font-weight: 800; line-height: 1.18;
+      color: var(--gray-900);
+      margin-bottom: 14px;
+    }
+    .hero-content h1 span { color: var(--blue); }
+    .hero-content p { font-size: 16px; color: var(--gray-600); margin-bottom: 28px; }
+    .hero-search {
+      display: flex; gap: 10px;
+      background: var(--white);
+      border: 1.5px solid var(--gray-200);
+      border-radius: 12px;
+      padding: 6px 6px 6px 16px;
+      box-shadow: var(--shadow-md);
+      max-width: 520px;
+    }
+    .hero-search input {
+      flex: 1; border: none; outline: none;
+      font-family: var(--font); font-size: 14px; color: var(--gray-900);
+      background: transparent;
+    }
+    .hero-search input::placeholder { color: var(--gray-400); }
+    .btn-buscar {
+      background: var(--blue); color: var(--white);
+      font-family: var(--font); font-size: 14px; font-weight: 700;
+      padding: 10px 22px; border-radius: 8px; border: none; cursor: pointer;
+      white-space: nowrap; transition: background .2s, transform .15s;
+    }
+    .btn-buscar:hover { background: var(--blue-mid); transform: translateY(-1px); }
+    .hero-note { margin-top: 12px; font-size: 12px; color: var(--gray-400); display: flex; align-items: center; gap: 6px; }
+    .hero-image { flex: 0 0 auto; display: flex; align-items: flex-end; }
+    .hero-image img { height: 320px; object-fit: contain; filter: drop-shadow(0 20px 40px rgba(30,60,180,.15)); }
+
+    /* ─── CATEGORIES ─────────────────────────────────────── */
+    .categories { background: var(--white); padding: 24px; border-bottom: 1px solid var(--gray-100); }
+    .categories-inner { max-width: 1200px; margin: 0 auto; display: flex; gap: 10px; flex-wrap: wrap; }
+    .cat-btn {
+      display: flex; align-items: center; gap: 7px;
+      padding: 8px 16px; border-radius: 40px;
+      font-family: var(--font); font-size: 13px; font-weight: 700;
+      border: 1.5px solid var(--gray-200); background: var(--white); cursor: pointer;
+      color: var(--gray-600); transition: all .2s;
+    }
+    .cat-btn:hover, .cat-btn.active {
+      background: var(--blue); color: var(--white); border-color: var(--blue);
+    }
+    .cat-btn i { font-size: 14px; }
+
+    /* ─── SECTION COMMON ─────────────────────────────────── */
+    .section { padding: 56px 24px; }
+    .section-inner { max-width: 1200px; margin: 0 auto; }
+    .section-header {
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px;
+    }
+    .section-header h2 { font-size: 22px; font-weight: 800; color: var(--gray-900); }
+    .link-all { font-size: 14px; font-weight: 700; color: var(--blue); transition: color .2s; }
+    .link-all:hover { color: var(--blue-mid); }
+
+    /* ─── DESTAQUES GRID ─────────────────────────────────── */
+    .destaques { background: var(--white); }
+    .destaques-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .product-card {
+      border: 1.5px solid var(--gray-100);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--white);
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow .25s, transform .25s;
+      display: flex; flex-direction: column;
+    }
+    .product-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-4px); }
+    .card-store {
+      display: flex; align-items: center; gap: 8px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--gray-100);
+    }
+    .store-flag { font-size: 18px; }
+    .store-name { font-size: 13px; font-weight: 700; color: var(--gray-900); }
+    .store-country { font-size: 11px; color: var(--gray-400); margin-top: 1px; }
+    .card-image {
+      padding: 20px; display: flex; justify-content: center; align-items: center;
+      background: var(--gray-50); min-height: 160px; position: relative;
+    }
+    .card-image img { height: 120px; object-fit: contain; }
+    .badge-discount {
+      position: absolute; top: 12px; right: 12px;
+      background: var(--red); color: white;
+      font-size: 11px; font-weight: 800;
+      padding: 3px 8px; border-radius: 20px;
+    }
+    .card-body { padding: 16px; flex: 1; display: flex; flex-direction: column; gap: 8px; }
+    .card-title { font-size: 14px; font-weight: 700; color: var(--gray-900); line-height: 1.3; }
+    .card-price { font-size: 26px; font-weight: 800; color: var(--gray-900); }
+    .card-price-brl { font-size: 13px; color: var(--gray-400); }
+    .card-installment { font-size: 12px; color: var(--gray-400); margin-top: -4px; }
+    .card-shipping {
+      font-size: 12px; font-weight: 600; color: #16A34A;
+      display: flex; align-items: center; gap: 5px;
+    }
+    .card-rating { display: flex; align-items: center; gap: 5px; font-size: 12px; color: var(--gray-400); }
+    .stars { color: #F59E0B; }
+    .card-footer { padding: 0 16px 16px; }
+    .btn-oferta {
+      width: 100%; padding: 12px;
+      border-radius: 10px; border: none; cursor: pointer;
+      font-family: var(--font); font-size: 14px; font-weight: 700;
+      transition: all .2s;
+    }
+    .btn-oferta.primary {
+      background: var(--blue); color: var(--white);
+    }
+    .btn-oferta.primary:hover { background: var(--blue-mid); }
+    .btn-oferta.outline {
+      background: var(--white); color: var(--blue);
+      border: 1.5px solid var(--blue);
+    }
+    .btn-oferta.outline:hover { background: var(--blue); color: var(--white); }
+
+    /* ─── PRICE COMPARISON TABLE ─────────────────────────── */
+    .comparador { background: var(--gray-50); }
+    .compare-box {
+      border: 1.5px solid var(--gray-200);
+      border-radius: 18px;
+      overflow: hidden;
+      background: var(--white);
+      box-shadow: var(--shadow-md);
+    }
+    .compare-header {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      background: var(--blue);
+      color: var(--white);
+      font-size: 13px; font-weight: 700;
+      padding: 14px 20px;
+    }
+    .compare-row {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      padding: 16px 20px;
+      align-items: center;
+      border-bottom: 1px solid var(--gray-100);
+      transition: background .15s;
+    }
+    .compare-row:last-child { border-bottom: none; }
+    .compare-row:hover { background: var(--gray-50); }
+    .compare-product { display: flex; align-items: center; gap: 12px; }
+    .compare-product img { width: 50px; height: 50px; object-fit: contain; }
+    .compare-product-name { font-size: 14px; font-weight: 700; }
+    .compare-product-spec { font-size: 12px; color: var(--gray-400); }
+    .compare-price { font-size: 15px; font-weight: 700; }
+    .compare-price .original { font-size: 11px; color: var(--gray-400); text-decoration: line-through; }
+    .compare-badge {
+      display: inline-block;
+      background: #DCFCE7; color: #16A34A;
+      font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 20px;
+    }
+    .compare-badge.red { background: #FEE2E2; color: var(--red); }
+    .compare-cta {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--blue); color: white;
+      font-size: 12px; font-weight: 700;
+      padding: 7px 14px; border-radius: 8px;
+      border: none; cursor: pointer; font-family: var(--font);
+      transition: background .2s;
+    }
+    .compare-cta:hover { background: var(--blue-mid); }
+
+    /* ─── FEATURES ───────────────────────────────────────── */
+    .features { background: var(--white); }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 24px;
+    }
+    .feature-card {
+      text-align: center;
+      padding: 28px 20px;
+      border-radius: var(--radius);
+      border: 1.5px solid var(--gray-100);
+      transition: box-shadow .2s, transform .2s;
+    }
+    .feature-card:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); }
+    .feature-icon {
+      width: 54px; height: 54px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px; margin: 0 auto 16px;
+    }
+    .feature-icon.blue  { background: #DBEAFE; color: var(--blue); }
+    .feature-icon.green { background: #DCFCE7; color: #16A34A; }
+    .feature-icon.amber { background: #FEF3C7; color: #D97706; }
+    .feature-icon.purple{ background: #EDE9FE; color: #7C3AED; }
+    .feature-card h3 { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+    .feature-card p  { font-size: 13px; color: var(--gray-400); line-height: 1.5; }
+
+    /* ─── CTA BANNER ─────────────────────────────────────── */
+    .cta-banner {
+      background: linear-gradient(120deg, var(--blue) 0%, var(--blue-mid) 50%, var(--blue-light) 100%);
+      padding: 56px 24px;
+      text-align: center; color: var(--white);
+    }
+    .cta-banner h2 { font-size: 26px; font-weight: 800; margin-bottom: 10px; }
+    .cta-banner p { font-size: 15px; opacity: .85; margin-bottom: 28px; }
+    .btn-saiba {
+      display: inline-block;
+      background: var(--white); color: var(--blue);
+      font-family: var(--font); font-size: 15px; font-weight: 800;
+      padding: 14px 36px; border-radius: 10px; border: none; cursor: pointer;
+      transition: transform .2s, box-shadow .2s;
+      box-shadow: 0 4px 18px rgba(0,0,0,.18);
+    }
+    .btn-saiba:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0,0,0,.22); }
+
+    /* ─── PARTNERS ───────────────────────────────────────── */
+    .partners { background: var(--gray-50); padding: 40px 24px; text-align: center; }
+    .partners h2 { font-size: 16px; font-weight: 700; color: var(--gray-400); margin-bottom: 28px; text-transform: uppercase; letter-spacing: .08em; }
+    .partners-logos {
+      display: flex; justify-content: center; align-items: center; gap: 48px; flex-wrap: wrap;
+    }
+    .partner-logo {
+      font-size: 26px; font-weight: 900; color: var(--gray-400);
+      transition: color .2s; display: flex; align-items: center; gap: 6px;
+    }
+    .partner-logo:hover { color: var(--gray-600); }
+    .partner-logo img { height: 36px; object-fit: contain; filter: grayscale(1); transition: filter .2s; }
+    .partner-logo:hover img { filter: grayscale(0); }
+
+    /* ─── FOOTER ─────────────────────────────────────────── */
+    .footer {
+      background: var(--gray-900);
+      color: var(--white);
+      padding: 24px;
+    }
+    .footer-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 16px;
+    }
+    .footer-copy { font-size: 13px; color: var(--gray-400); }
+    .footer-links { display: flex; gap: 24px; flex-wrap: wrap; }
+    .footer-links a { font-size: 13px; color: var(--gray-400); transition: color .2s; }
+    .footer-links a:hover { color: var(--white); }
+
+    /* ─── DISCLAIMER ─────────────────────────────────────── */
+    .disclaimer { font-size: 11px; color: var(--gray-400); text-align: center; padding: 10px 24px 6px; }
+
+    /* ─── MOBILE NAV ─────────────────────────────────────── */
+    .mobile-nav {
+      display: none;
+      flex-direction: column;
+      gap: 0;
+      background: var(--white);
+      border-top: 1px solid var(--gray-100);
+    }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a {
+      padding: 14px 24px;
+      font-size: 15px; font-weight: 600; color: var(--gray-600);
+      border-bottom: 1px solid var(--gray-100);
+    }
+    .mobile-nav a:hover { color: var(--blue); }
+
+    /* ─── RESPONSIVE ─────────────────────────────────────── */
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .hamburger { display: block; }
+      .hero-image { display: none; }
+      .compare-header, .compare-row { grid-template-columns: 2fr 1fr 1fr; }
+      .compare-header span:nth-child(3), .compare-row > *:nth-child(3) { display: none; }
+    }
+    @media (max-width: 600px) {
+      .hero-content h1 { font-size: 26px; }
+      .hero-search { flex-direction: column; padding: 10px; }
+      .btn-buscar { width: 100%; }
+      .compare-header, .compare-row { grid-template-columns: 2fr 1fr; }
+      .compare-header span:nth-child(2), .compare-row > *:nth-child(2) { display: none; }
+      .destaques-grid { grid-template-columns: 1fr; }
+      .features-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    /* ─── ANIMATIONS ─────────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { animation: fadeUp .55s ease both; }
+    .fade-up-1 { animation-delay: .05s; }
+    .fade-up-2 { animation-delay: .15s; }
+    .fade-up-3 { animation-delay: .25s; }
+    .fade-up-4 { animation-delay: .35s; }
+
+    /* ─── TOAST ──────────────────────────────────────────── */
+    .toast {
+      position: fixed; bottom: 24px; right: 24px;
+      background: var(--gray-900); color: var(--white);
+      font-size: 13px; font-weight: 600;
+      padding: 12px 20px; border-radius: 10px;
+      box-shadow: var(--shadow-lg);
+      opacity: 0; transform: translateY(10px);
+      transition: all .3s; pointer-events: none; z-index: 9999;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+<!-- ══ NAVBAR ══════════════════════════════════════════════ -->
+<header class="navbar">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <div class="nav-logo-icon">🌐</div>
+      <div class="nav-logo-text">
+        <span>Comparador</span>
+        <span>Internacional</span>
+      </div>
+    </a>
+    <nav class="nav-links">
+      <a href="#historico">Histórico de Preços</a>
+      <a href="#ofertas">Ofertas</a>
+      <a href="#garantia">Garantia e Devolução</a>
+      <a href="#blog">Blog</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="btn-entrar">Entrar</button>
+      <button class="hamburger" id="hamburgerBtn" aria-label="Menu">☰</button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav">
+    <a href="#historico">Histórico de Preços</a>
+    <a href="#ofertas">Ofertas</a>
+    <a href="#garantia">Garantia e Devolução</a>
+    <a href="#blog">Blog</a>
+  </nav>
+</header>
+
+<!-- ══ HERO ════════════════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-content fade-up">
+      <h1>Compare preços de<br/>produtos <span>Apple</span> no<br/>Brasil e EUA</h1>
+      <p>Economize até 15% com transparência e segurança.</p>
+      <div class="hero-search">
+        <input type="text" id="searchInput" placeholder="Digite o produto (ex: iPhone 13, MacBook...)" />
+        <button class="btn-buscar" id="searchBtn">Buscar preços</button>
+      </div>
+      <div class="hero-note">
+        <i class="fa fa-circle-info"></i>
+        Conversão automática e impostos incluídos.
+      </div>
+    </div>
+    <div class="hero-image fade-up fade-up-2">
+      <!-- Apple product collage via SVG placeholder -->
+      <svg width="380" height="320" viewBox="0 0 380 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- MacBook -->
+        <rect x="20" y="60" width="200" height="130" rx="10" fill="#1D1D1F" opacity=".92"/>
+        <rect x="28" y="68" width="184" height="114" rx="6" fill="#2A5BCC"/>
+        <rect x="0" y="190" width="240" height="10" rx="4" fill="#3A3A3C"/>
+        <rect x="90" y="200" width="60" height="6" rx="3" fill="#48484A"/>
+        <!-- iPhone -->
+        <rect x="250" y="30" width="110" height="220" rx="22" fill="#1D1D1F"/>
+        <rect x="258" y="46" width="94" height="188" rx="14" fill="url(#phoneGrad)"/>
+        <rect x="295" y="36" width="30" height="6" rx="3" fill="#3A3A3C"/>
+        <!-- AirPods case -->
+        <rect x="60" y="210" width="70" height="88" rx="18" fill="#F5F5F7" stroke="#E0E0E5" stroke-width="1.5"/>
+        <circle cx="95" cy="240" r="8" fill="#E0E0E5"/>
+        <!-- Apple Watch -->
+        <rect x="160" y="210" width="62" height="76" rx="14" fill="#1D1D1F"/>
+        <rect x="168" y="220" width="46" height="56" rx="8" fill="url(#watchGrad)"/>
+        <rect x="176" y="188" width="30" height="24" rx="4" fill="#636366"/>
+        <rect x="176" y="284" width="30" height="24" rx="4" fill="#636366"/>
+        <defs>
+          <linearGradient id="phoneGrad" x1="258" y1="46" x2="352" y2="234" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#A78BFA"/>
+            <stop offset="1" stop-color="#3B82F6"/>
+          </linearGradient>
+          <linearGradient id="watchGrad" x1="168" y1="220" x2="214" y2="276" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#60A5FA"/>
+            <stop offset="1" stop-color="#1D4ED8"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CATEGORIES ══════════════════════════════════════════ -->
+<div class="categories">
+  <div class="categories-inner" id="catBtns">
+    <button class="cat-btn active" data-cat="all"><i class="fa fa-th-large"></i> Todos</button>
+    <button class="cat-btn" data-cat="iphone"><i class="fa fa-mobile-alt"></i> iPhones</button>
+    <button class="cat-btn" data-cat="macbook"><i class="fa fa-laptop"></i> MacBooks</button>
+    <button class="cat-btn" data-cat="ipad"><i class="fa fa-tablet-alt"></i> iPads</button>
+    <button class="cat-btn" data-cat="watch"><i class="fa fa-clock"></i> Apple Watch</button>
+    <button class="cat-btn" data-cat="airpods"><i class="fa fa-headphones"></i> AirPods</button>
+  </div>
+</div>
+
+<!-- ══ DESTAQUES ════════════════════════════════════════════ -->
+<section class="section destaques" id="ofertas">
+  <div class="section-inner">
+    <div class="section-header">
+      <h2>Destaques</h2>
+      <a href="#" class="link-all">Ver todos</a>
+    </div>
+    <div class="destaques-grid" id="productGrid">
+      <!-- cards injected by JS -->
+    </div>
+    <p class="disclaimer" style="margin-top:16px;">Cotação em 14/06/2024. Valores incluem impostos e taxas.</p>
+  </div>
+</section>
+
+<!-- ══ COMPARAÇÃO ═══════════════════════════════════════════ -->
+<section class="section comparador" id="historico">
+  <div class="section-inner">
+    <div class="section-header">
+      <h2>Comparação de Preços</h2>
+      <a href="#" class="link-all">Ver histórico</a>
+    </div>
+    <div class="compare-box">
+      <div class="compare-header">
+        <span>Produto</span>
+        <span>Mercado Livre <img src="img/br.png" alt="Brasil" style="width:20px;height:14px;vertical-align:middle;border-radius:2px;margin-left:4px;"></span>
+        <span>Best Buy <img src="img/us.png" alt="EUA" style="width:20px;height:14px;vertical-align:middle;border-radius:2px;margin-left:4px;"></span>
+        <span>Amazon <img src="img/us.png" alt="EUA" style="width:20px;height:14px;vertical-align:middle;border-radius:2px;margin-left:4px;"></span>
+      </div>
+      <div id="compareRows">
+        <!-- injected by JS -->
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FEATURES ═════════════════════════════════════════════ -->
+<section class="section features">
+  <div class="section-inner">
+    <div class="section-header">
+      <h2>Por que usar o Comparador Internacional?</h2>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card fade-up fade-up-1">
+        <div class="feature-icon blue"><i class="fa fa-dollar-sign"></i></div>
+        <h3>Conversão Automática</h3>
+        <p>Dólar atualizado em tempo real com taxas inclusas.</p>
+      </div>
+      <div class="feature-card fade-up fade-up-2">
+        <div class="feature-icon green"><i class="fa fa-tag"></i></div>
+        <h3>Alertas de Ofertas</h3>
+        <p>Receba notificações de promoções imperdíveis.</p>
+      </div>
+      <div class="feature-card fade-up fade-up-3">
+        <div class="feature-icon amber"><i class="fa fa-chart-line"></i></div>
+        <h3>Histórico de Preços</h3>
+        <p>Acompanhe a variação de preços e compre melhor.</p>
+      </div>
+      <div class="feature-card fade-up fade-up-4">
+        <div class="feature-icon purple"><i class="fa fa-shield-alt"></i></div>
+        <h3>Garantia e Devolução</h3>
+        <p>Informações sobre garantia e devolução em cada loja.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CTA BANNER ═══════════════════════════════════════════ -->
+<section class="cta-banner" id="garantia">
+  <h2>Transparência e economia para sua compra</h2>
+  <p>Nós te levamos para a loja oficial com o melhor preço!</p>
+  <button class="btn-saiba">Saiba mais</button>
+</section>
+
+<!-- ══ PARTNERS ═════════════════════════════════════════════ -->
+<section class="partners">
+  <h2>Nossos parceiros</h2>
+  <div class="partners-logos">
+    <div class="partner-logo">
+      <svg width="130" height="36" viewBox="0 0 130 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <text x="0" y="28" font-family="Arial" font-size="22" font-weight="900" fill="#9AA0B8">mercado</text>
+        <text x="0" y="36" font-family="Arial" font-size="10" fill="#9AA0B8">livre</text>
+        <circle cx="118" cy="18" r="12" fill="#9AA0B8" opacity=".3"/>
+      </svg>
+    </div>
+    <div class="partner-logo">
+      <svg width="100" height="36" viewBox="0 0 100 36" fill="none">
+        <text x="0" y="26" font-family="Arial" font-size="20" font-weight="900" fill="#9AA0B8">BEST</text>
+        <text x="0" y="36" font-family="Arial" font-size="10" font-weight="900" fill="#9AA0B8">BUY</text>
+        <rect x="60" y="14" width="20" height="20" rx="2" fill="#9AA0B8" opacity=".3"/>
+      </svg>
+    </div>
+    <div class="partner-logo">
+      <svg width="110" height="36" viewBox="0 0 110 36" fill="none">
+        <text x="0" y="26" font-family="Arial" font-size="22" font-weight="400" fill="#9AA0B8">amazon</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ════════════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="footer-inner">
+    <span class="footer-copy">© 2024 Comparador Internacional. Todos os direitos reservados.</span>
+    <div class="footer-links">
+      <a href="#">Sobre nós</a>
+      <a href="#">Termos de Uso</a>
+      <a href="#">Política de Privacidade</a>
+      <a href="#">Contato</a>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ─── DATA ──────────────────────────────────────────────── */
+const FLAG_BR = '<img src="img/br.png" alt="Brasil" style="width:22px;height:16px;vertical-align:middle;border-radius:2px;">';
+const FLAG_US = '<img src="img/us.png" alt="EUA"    style="width:22px;height:16px;vertical-align:middle;border-radius:2px;">';
+
+const products = [
+  {
+    id: 1, cat: 'iphone', name: 'iPhone 14 128GB', img: 'img/iphone_14-removebg-preview.png',
+    stores: [
+      { store: 'Mercado Livre', country: 'Brasil', flag: FLAG_BR,
+        price: 'R$ 7.999', sub: 'em até 12x de R$ 733,25', shipping: 'Frete grátis', discount: null, btn: 'primary' },
+      { store: 'Best Buy',      country: 'EUA',    flag: FLAG_US,
+        price: 'US$ 1.199', sub: '(~ R$ 8.425)', shipping: 'Frete: Grátis para EUA', discount: null, btn: 'outline' },
+      { store: 'Amazon',        country: 'EUA',    flag: FLAG_US,
+        price: 'US$ 1.099', sub: '(~ R$ 7.749)', shipping: 'Frete: Grátis para EUA', discount: '-8%', btn: 'outline' },
+    ]
+  },
+  {
+    id: 2, cat: 'iphone', name: 'iPhone 15 256GB', img: 'img/673px-IPhone_14-removebg-preview.png',
+    stores: [
+      { store: 'Mercado Livre', country: 'Brasil', flag: FLAG_BR,
+        price: 'R$ 8.999', sub: 'em até 12x de R$ 824,92', shipping: 'Frete grátis', discount: '-5%', btn: 'primary' },
+      { store: 'Amazon',        country: 'EUA',    flag: FLAG_US,
+        price: 'US$ 1.299', sub: '(~ R$ 9.143)', shipping: 'Frete: Grátis para EUA', discount: null, btn: 'outline' },
+    ]
+  },
+  {
+    id: 3, cat: 'macbook', name: 'MacBook Air M2 8GB 256GB', img: 'img/midnight-macbook-air-m2-2022-64RewZ3-600-removebg-preview.png',
+    stores: [
+      { store: 'Amazon',        country: 'EUA',    flag: FLAG_US,
+        price: 'US$ 999', sub: '(~ R$ 7.032)', shipping: 'Frete: Grátis para EUA', discount: '-12%', btn: 'primary' },
+      { store: 'Mercado Livre', country: 'Brasil', flag: FLAG_BR,
+        price: 'R$ 11.999', sub: 'em até 12x de R$ 1.099,92', shipping: 'Frete grátis', discount: null, btn: 'outline' },
+    ]
+  },
+  {
+    id: 4, cat: 'airpods', name: 'AirPods Pro (2ª geração)', img: 'img/AirPods_Pro-removebg-preview.png',
+    stores: [
+      { store: 'Amazon',        country: 'EUA',    flag: FLAG_US,
+        price: 'US$ 199', sub: '(~ R$ 1.400)', shipping: 'Frete: Grátis para EUA', discount: '-10%', btn: 'primary' },
+      { store: 'Mercado Livre', country: 'Brasil', flag: FLAG_BR,
+        price: 'R$ 2.299', sub: 'em até 12x de R$ 210,82', shipping: 'Frete grátis', discount: null, btn: 'outline' },
+    ]
+  },
+  {
+    id: 5, cat: 'watch', name: 'Apple Watch Series 9 45mm', img: 'img/apple-watch-series-9-gps-cellular-45-mm-mrmv3hn-a-left-view.png',
+    stores: [
+      { store: 'Best Buy',      country: 'EUA',    flag: FLAG_US,
+        price: 'US$ 429', sub: '(~ R$ 3.020)', shipping: 'Frete: Grátis para EUA', discount: '-7%', btn: 'primary' },
+      { store: 'Mercado Livre', country: 'Brasil', flag: FLAG_BR,
+        price: 'R$ 4.699', sub: 'em até 12x de R$ 430,82', shipping: 'Frete grátis', discount: null, btn: 'outline' },
+    ]
+  },
+  {
+    id: 6, cat: 'ipad', name: 'iPad Air M1 256GB Wi-Fi', img: 'img/61k05QwLuML-removebg-preview.png',
+    stores: [
+      { store: 'Amazon',        country: 'EUA',    flag: FLAG_US,
+        price: 'US$ 749', sub: '(~ R$ 5.272)', shipping: 'Frete: Grátis para EUA', discount: '-9%', btn: 'primary' },
+      { store: 'Mercado Livre', country: 'Brasil', flag: FLAG_BR,
+        price: 'R$ 7.299', sub: 'em até 12x de R$ 669,08', shipping: 'Frete grátis', discount: null, btn: 'outline' },
+    ]
+  },
+];
+
+/* product SVG icons per category */
+const productIcons = {
+  iphone:  `<svg viewBox="0 0 60 100" width="60" height="100"><rect x="5" y="2" width="50" height="96" rx="12" fill="#1D1D1F"/><rect x="11" y="10" width="38" height="76" rx="7" fill="url(#pg)"/><rect x="22" y="4" width="16" height="4" rx="2" fill="#3A3A3C"/><defs><linearGradient id="pg" x1="11" y1="10" x2="49" y2="86" gradientUnits="userSpaceOnUse"><stop stop-color="#818CF8"/><stop offset="1" stop-color="#3B82F6"/></linearGradient></defs></svg>`,
+  macbook: `<svg viewBox="0 0 120 80" width="120" height="80"><rect x="5" y="5" width="110" height="70" rx="8" fill="#1D1D1F"/><rect x="12" y="12" width="96" height="56" rx="4" fill="#2A5BCC"/><rect x="0" y="74" width="120" height="6" rx="3" fill="#3A3A3C"/></svg>`,
+  ipad:    `<svg viewBox="0 0 70 90" width="70" height="90"><rect x="3" y="3" width="64" height="84" rx="10" fill="#1D1D1F"/><rect x="9" y="10" width="52" height="70" rx="5" fill="url(#ipg)"/><defs><linearGradient id="ipg" x1="9" y1="10" x2="61" y2="80" gradientUnits="userSpaceOnUse"><stop stop-color="#F0ABFC"/><stop offset="1" stop-color="#818CF8"/></linearGradient></defs></svg>`,
+  watch:   `<svg viewBox="0 0 50 70" width="50" height="70"><rect x="10" y="14" width="30" height="42" rx="8" fill="#1D1D1F"/><rect x="15" y="19" width="20" height="32" rx="5" fill="url(#wg)"/><rect x="17" y="0" width="16" height="16" rx="3" fill="#636366"/><rect x="17" y="54" width="16" height="16" rx="3" fill="#636366"/><defs><linearGradient id="wg" x1="15" y1="19" x2="35" y2="51" gradientUnits="userSpaceOnUse"><stop stop-color="#60A5FA"/><stop offset="1" stop-color="#1D4ED8"/></linearGradient></defs></svg>`,
+  airpods: `<svg viewBox="0 0 80 80" width="80" height="80"><rect x="10" y="5" width="60" height="70" rx="20" fill="#F5F5F7" stroke="#E0E0E5" stroke-width="1.5"/><ellipse cx="40" cy="32" rx="8" ry="10" fill="#D1D5DB"/><rect x="36" y="42" width="8" height="18" rx="4" fill="#D1D5DB"/></svg>`,
+  all:     `<svg viewBox="0 0 60 100" width="60" height="100"><rect x="5" y="2" width="50" height="96" rx="12" fill="#1D1D1F"/><rect x="11" y="10" width="38" height="76" rx="7" fill="url(#pg2)"/><defs><linearGradient id="pg2" x1="11" y1="10" x2="49" y2="86" gradientUnits="userSpaceOnUse"><stop stop-color="#A78BFA"/><stop offset="1" stop-color="#3B82F6"/></linearGradient></defs></svg>`,
+};
+
+const compareData = [
+  { name: 'iPhone 14 128GB',    cat: 'iphone',  img: 'img/iphone_14-removebg-preview.png',
+    ml: { price: 'R$ 7.999',   badge: 'Mais caro',    badgeClass: 'red' },
+    bb: { price: 'US$ 1.199 (~R$ 8.425)', badge: null },
+    az: { price: 'US$ 1.099 (~R$ 7.749)', badge: 'Mais barato', badgeClass: '' } },
+  { name: 'iPhone 15 256GB',    cat: 'iphone',  img: 'img/673px-IPhone_14-removebg-preview.png',
+    ml: { price: 'R$ 8.999',   badge: null },
+    bb: { price: '—',           badge: null },
+    az: { price: 'US$ 1.299 (~R$ 9.143)', badge: 'Mais barato', badgeClass: '' } },
+  { name: 'MacBook Air M2',     cat: 'macbook', img: 'img/midnight-macbook-air-m2-2022-64RewZ3-600-removebg-preview.png',
+    ml: { price: 'R$ 11.999',  badge: 'Mais caro',    badgeClass: 'red' },
+    bb: { price: '—',           badge: null },
+    az: { price: 'US$ 999 (~R$ 7.032)',   badge: 'Mais barato', badgeClass: '' } },
+  { name: 'AirPods Pro 2',      cat: 'airpods', img: 'img/AirPods_Pro-removebg-preview.png',
+    ml: { price: 'R$ 2.299',   badge: 'Mais caro',    badgeClass: 'red' },
+    bb: { price: '—',           badge: null },
+    az: { price: 'US$ 199 (~R$ 1.400)',   badge: 'Mais barato', badgeClass: '' } },
+];
+
+/* ─── RENDER CARDS ──────────────────────────────────────── */
+function renderCards(cat) {
+  const grid = document.getElementById('productGrid');
+  const filtered = cat === 'all' ? products : products.filter(p => p.cat === cat);
+
+  grid.innerHTML = '';
+  filtered.forEach((p, i) => {
+    p.stores.forEach(s => {
+      const icon = p.img
+        ? `<img src="${p.img}" alt="${p.name}" style="height:120px;object-fit:contain;">`
+        : (productIcons[p.cat] || productIcons.iphone);
+      const card = document.createElement('div');
+      card.className = 'product-card fade-up';
+      card.style.animationDelay = (i * .07) + 's';
+      card.innerHTML = `
+        <div class="card-store">
+          <span class="store-flag">${s.flag}</span>
+          <div>
+            <div class="store-name">${s.store}</div>
+            <div class="store-country">${s.country}</div>
+          </div>
+        </div>
+        <div class="card-image">
+          ${icon}
+          ${s.discount ? `<span class="badge-discount">${s.discount}</span>` : ''}
+        </div>
+        <div class="card-body">
+          <div class="card-title">${p.name}</div>
+          <div class="card-price">${s.price}</div>
+          <div class="card-price-brl">${s.sub}</div>
+          <div class="card-shipping"><i class="fa fa-truck"></i> ${s.shipping}</div>
+          <div class="card-rating"><span class="stars">★★★★★</span> 4.8 (1.2k avaliações)</div>
+        </div>
+        <div class="card-footer">
+          <button class="btn-oferta ${s.btn}" onclick="handleOferta('${s.store}', '${p.name}')">
+            Ver oferta <i class="fa fa-arrow-right" style="margin-left:6px;font-size:11px;"></i>
+          </button>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+  });
+}
+
+/* ─── RENDER COMPARE TABLE ──────────────────────────────── */
+function renderCompare() {
+  const rows = document.getElementById('compareRows');
+  rows.innerHTML = '';
+  compareData.forEach(r => {
+    const icon = r.img
+      ? `<img src="${r.img}" alt="${r.name}" style="width:50px;height:50px;object-fit:contain;">`
+      : (productIcons[r.cat] || productIcons.iphone);
+    const div = document.createElement('div');
+    div.className = 'compare-row';
+    div.innerHTML = `
+      <div class="compare-product">
+        <div style="width:50px;height:50px;display:flex;align-items:center;justify-content:center;">${icon}</div>
+        <div>
+          <div class="compare-product-name">${r.name}</div>
+          <div class="compare-product-spec">Preço com frete e impostos</div>
+        </div>
+      </div>
+      <div class="compare-price">
+        <div>${r.ml.price}</div>
+        ${r.ml.badge ? `<span class="compare-badge ${r.ml.badgeClass}">${r.ml.badge}</span>` : ''}
+      </div>
+      <div class="compare-price">
+        <div>${r.bb.price}</div>
+        ${r.bb.badge ? `<span class="compare-badge ${r.bb.badgeClass}">${r.bb.badge}</span>` : ''}
+      </div>
+      <div>
+        <div class="compare-price" style="margin-bottom:8px;">
+          ${r.az.price}
+          ${r.az.badge ? `<br/><span class="compare-badge">${r.az.badge}</span>` : ''}
+        </div>
+        <button class="compare-cta" onclick="handleOferta('Amazon', '${r.name}')">
+          Ver oferta <i class="fa fa-external-link-alt" style="font-size:10px;"></i>
+        </button>
+      </div>
+    `;
+    rows.appendChild(div);
+  });
+}
+
+/* ─── CATEGORY FILTER ───────────────────────────────────── */
+document.getElementById('catBtns').addEventListener('click', e => {
+  const btn = e.target.closest('.cat-btn');
+  if (!btn) return;
+  document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderCards(btn.dataset.cat);
+});
+
+/* ─── SEARCH ────────────────────────────────────────────── */
+document.getElementById('searchBtn').addEventListener('click', () => {
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  if (!q) { showToast('Digite o nome do produto.'); return; }
+
+  const matched = products.filter(p =>
+    p.name.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q)
+  );
+  const grid = document.getElementById('productGrid');
+  grid.innerHTML = '';
+  if (matched.length === 0) {
+    grid.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:var(--gray-400);padding:40px;">Nenhum produto encontrado para "<strong>${q}</strong>".</p>`;
+    return;
+  }
+  document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+  matched.forEach((p, i) => {
+    p.stores.forEach(s => {
+      const icon = p.img
+        ? `<img src="${p.img}" alt="${p.name}" style="height:120px;object-fit:contain;">`
+        : (productIcons[p.cat] || productIcons.iphone);
+      const card = document.createElement('div');
+      card.className = 'product-card fade-up';
+      card.style.animationDelay = (i * .07) + 's';
+      card.innerHTML = `
+        <div class="card-store">
+          <span class="store-flag">${s.flag}</span>
+          <div>
+            <div class="store-name">${s.store}</div>
+            <div class="store-country">${s.country}</div>
+          </div>
+        </div>
+        <div class="card-image">${icon}${s.discount ? `<span class="badge-discount">${s.discount}</span>` : ''}</div>
+        <div class="card-body">
+          <div class="card-title">${p.name}</div>
+          <div class="card-price">${s.price}</div>
+          <div class="card-price-brl">${s.sub}</div>
+          <div class="card-shipping"><i class="fa fa-truck"></i> ${s.shipping}</div>
+          <div class="card-rating"><span class="stars">★★★★★</span> 4.8 (1.2k avaliações)</div>
+        </div>
+        <div class="card-footer">
+          <button class="btn-oferta ${s.btn}" onclick="handleOferta('${s.store}', '${p.name}')">
+            Ver oferta <i class="fa fa-arrow-right" style="margin-left:6px;font-size:11px;"></i>
+          </button>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+  });
+  document.querySelector('.destaques').scrollIntoView({ behavior: 'smooth' });
+});
+
+document.getElementById('searchInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter') document.getElementById('searchBtn').click();
+});
+
+/* ─── HAMBURGER ─────────────────────────────────────────── */
+document.getElementById('hamburgerBtn').addEventListener('click', () => {
+  document.getElementById('mobileNav').classList.toggle('open');
+});
+
+/* ─── OFERTA HANDLER ────────────────────────────────────── */
+function handleOferta(store, product) {
+  showToast(`Redirecionando para ${store} – ${product}…`);
+}
+
+/* ─── TOAST ─────────────────────────────────────────────── */
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+/* ─── INIT ───────────────────────────────────────────────── */
+renderCards('all');
+renderCompare();
+</script>
+</body>
+</html>
